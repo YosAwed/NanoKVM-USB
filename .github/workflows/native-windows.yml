@@ -35,8 +35,18 @@ jobs:
           dotnet publish windows-native/src/NanoKvmUsb.App/NanoKvmUsb.App.csproj
           -c Release -r win-x64 -p:Platform=x64
           -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=true
+          -p:PublishReadyToRun=false -p:DebugType=None -p:DebugSymbols=false
           --self-contained true
           -o artifacts/publish-win-x64
+      - name: Prune publish artifact
+        run: |
+          $publishDir = 'artifacts/publish-win-x64'
+          $keepDirectories = @('Assets', 'Microsoft.UI.Xaml', 'en-us', 'ja-JP')
+          Get-ChildItem $publishDir -Directory |
+            Where-Object { $keepDirectories -notcontains $_.Name } |
+            Remove-Item -Recurse -Force
+          Get-ChildItem $publishDir -Recurse -File -Filter '*.pdb' |
+            Remove-Item -Force
       - name: Upload publish artifact
         uses: actions/upload-artifact@v4
         with:

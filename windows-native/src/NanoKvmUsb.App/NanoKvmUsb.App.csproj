@@ -40,7 +40,9 @@
 
   <PropertyGroup>
     <PublishReadyToRun Condition="'$(Configuration)' == 'Debug'">false</PublishReadyToRun>
-    <PublishReadyToRun Condition="'$(Configuration)' != 'Debug'">true</PublishReadyToRun>
+    <PublishReadyToRun Condition="'$(Configuration)' != 'Debug' and '$(PublishReadyToRun)' == ''">false</PublishReadyToRun>
+    <DebugType Condition="'$(Configuration)' == 'Release' and '$(DebugType)' == ''">none</DebugType>
+    <DebugSymbols Condition="'$(Configuration)' == 'Release' and '$(DebugSymbols)' == ''">false</DebugSymbols>
     <PublishTrimmed>false</PublishTrimmed>
   </PropertyGroup>
 

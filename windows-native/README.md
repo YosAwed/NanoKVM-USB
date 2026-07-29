@@ -71,8 +71,11 @@ dotnet run --project windows-native/src/NanoKvmUsb.App/NanoKvmUsb.App.csproj -p:
 dotnet publish windows-native/src/NanoKvmUsb.App/NanoKvmUsb.App.csproj `
   -c Release -r win-x64 -p:Platform=x64 `
   -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=true `
+  -p:PublishReadyToRun=false -p:DebugType=None -p:DebugSymbols=false `
   --self-contained true -o artifacts/publish-win-x64
 ```
+
+CI artifact pruning keeps the required Windows App SDK/.NET DLLs, then removes PDB files and WinUI language resource directories other than ja-JP/en-us after publish. Use `-p:PublishReadyToRun=true` when startup speed is more important than artifact size.
 
 クラッシュ時は`%LOCALAPPDATA%\NanoKvmUsb\crash.log`に例外が記録されます。
 
