@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <UseWinUI>true</UseWinUI>
+    <WinUISDKReferences>false</WinUISDKReferences>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AppxGeneratePriEnabled>false</AppxGeneratePriEnabled>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/NanoKvmUsb.App/Controls/*.cs" Link="Controls/%(Filename)%(Extension)" />
+    <Compile Include="../../src/NanoKvmUsb.App/Interop/*.cs" Link="Interop/%(Filename)%(Extension)" />
+    <Compile Include="../../src/NanoKvmUsb.App/Models/*.cs" Link="Models/%(Filename)%(Extension)" />
+    <Compile Include="../../src/NanoKvmUsb.App/Services/*.cs" Link="Services/%(Filename)%(Extension)" />
+    <Compile Include="../../src/NanoKvmUsb.App/App.xaml.cs" Link="App.xaml.cs" />
+    <Compile Include="../../src/NanoKvmUsb.App/MainWindow.xaml.cs" Link="MainWindow.xaml.cs" />
+    <Compile Include="../../src/NanoKvmUsb.App/MainPage.xaml.cs" Link="MainPage.xaml.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2526" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.3.1" />
+    <PackageReference Include="System.IO.Ports" Version="10.0.10" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/NanoKvmUsb.Core/NanoKvmUsb.Core.csproj" />
+  </ItemGroup>
+</Project>

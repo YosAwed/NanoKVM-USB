@@ -45,6 +45,10 @@ NanoKVM-USB captures HDMI video signals and transmits them to the host via USB 3
 
 We offer two versions of the application: [Browser](https://github.com/sipeed/NanoKVM-USB/tree/main/browser) and [Desktop](https://github.com/sipeed/NanoKVM-USB/tree/main/desktop). Both are available on the [Releases page](https://github.com/sipeed/NanoKVM-USB/releases).
 
+This fork also contains an early [native Windows client](windows-native/README.md) implemented with C# and WinUI 3. It does not embed Chromium, Electron, or a WebView.
+
+Development decisions, completed work, validation results, and remaining tasks are recorded in the [work log](WORKLOG.md).
+
 ### Browser Version
 
 Access our online service at [usbkvm.sipeed.com](https://usbkvm.sipeed.com).

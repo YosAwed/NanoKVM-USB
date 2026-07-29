@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/NanoKvmUsb.Core/NanoKvmUsb.Core.csproj" />
+  <Project Path="src/NanoKvmUsb.App/NanoKvmUsb.App.csproj" />
+  <Project Path="tests/NanoKvmUsb.Core.Tests/NanoKvmUsb.Core.Tests.csproj" />
+  <Project Path="tools/NanoKvmUsb.App.CompileCheck/NanoKvmUsb.App.CompileCheck.csproj" />
+</Solution>
